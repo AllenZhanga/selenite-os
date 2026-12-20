@@ -1,0 +1,42 @@
+# Android / Gradle build outputs
+*.apk
+*.aab
+*.ap_
+*.dex
+.gradle/
+build/
+**/build/
+local.properties
+captures/
+.externalNativeBuild/
+.cxx/
+
+# Signing keys & secrets
+*.keystore
+*.jks
+*.pem
+*.key
+.env
+.env.local
+.env.*.local
+
+# AOSP / GSI build artifacts & repo workspace
+.repo/
+aosp-system/out/
+*.img
+*.img.xz
+*.img.gz
+*.img.zst
+*.sparse
+
+# IDEs & editors
+.idea/
+*.iml
+.vscode/
+*.swp
+*.swo
+*~
+
+# OS metadata
+.DS_Store
+Thumbs.db
