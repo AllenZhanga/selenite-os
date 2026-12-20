@@ -31,15 +31,16 @@
 
 ---
 
-### Phase 1 · 形态一 MVP（免刷机 AI 系统外壳 + KVM 纯净模拟器）
-- **预计空间占用**：`< 15 GB`（全部放在 `ext4` `/` 分区，迭代秒级热更新）。
+### Phase 1 · 形态一 MVP（免刷机 AI 系统外壳 + KVM 纯净模拟器）— 已完成 v0.1.0
+- **实测环境**：用户空间已安装 Temurin JDK 17（`/home/allen/Android/jdk-17`）、Gradle 8.11.1、Android SDK 35 + Build-Tools 34/35 + `emulator` + 纯净 Android 15 x86_64 AVD（`selenite_avd`）。
 - **核心目标**：
-  1. 搭建轻量开发环境：JDK 17/21、Android SDK 命令行工具、`adb`、`emulator`、KVM x86_64 纯净 AOSP 镜像。
-  2. 初始化 Gradle 多模块工程（`core/` + `shell-android/`），实现 `OsDriver` 接口与 `DriverCapabilities`。
-  3. 落地 **安全基石**：实现 `core/safety-zones/` 的默认分类规则、Fail-Safe 判定、敏感通知过滤与本地审计日志。
-  4. 落地 **极简体验**：Kotlin + Jetpack Compose 编写 `ROLE_HOME` 桌面（Now 动态意图卡片流 + 底部 AI 指令栏 + 极速应用抽屉）与 `ROLE_ASSISTANT` 灵动识屏胶囊。
-  5. 落地 **实用 AI 闭环**：BYOM 模型配置页 + `Intent / DeepLink` 快车道 + 技能卡片 + 伴侣胶囊模式（兼容限制第三方手势的国产机型）。
-  6. 导出可在真机直接安装体验的 `SeleniteShell.apk`。
+  - [x] 搭建 Gradle 多模块工程（`core/` 4 个纯 Kotlin JVM 模块 + `shell-android/` 4 个模块，`rootless` Build Flavor）。
+  - [x] 落地 **安全基石**：`core/safety-zones/` 默认规则、锁定红区保护、Fail-Safe 判定、OTP/银行零摄入直通（`RED_BYPASS`）与本地审计日志。
+  - [x] 落地 **创意闭环**：**通知炼金术 + 晶体结界**、**光棱剪切池（Prism Drop）**、**阅后即焚晶体微应用（`selenite.microapp.v1` Compose 原生渲染器）**。
+  - [x] 落地 **BYOM 闭环**：DeepSeek / DeepSeek-R1 / OpenAI 兼容 / 本地 Ollama 预设 + `AndroidKeyStore` AES-256-GCM 加密存储 + 实时连接测试（已通过 `deepseek-chat` 406ms 实测及 4 区块 JSON 实时结晶）。
+  - [x] 落地 **双真机适配**：完整桌面模式（推荐一加）+ 伴侣胶囊模式（推荐小米，含 `SeleniteNowWidgetProvider` 与边缘悬浮光棱）。
+  - [x] 自动化验收：15/15 单元测试通过、Android Lint `0 errors`、KVM Android 15 模拟器冷启动零崩溃并通过深浅双色截图视觉验收。
+  - [x] 导出可直接侧载真机的 `SeleniteShell-v0.1.0-rootless-debug.apk`。
 
 ---
 

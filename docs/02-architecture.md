@@ -88,18 +88,20 @@ data class DriverCapabilities(
 - **零摩擦对齐系统接口**：直接调用 Android Role、NotificationListener、Binder、Shizuku 与平台 API。
 - **面向未来 AOSP 演进**：现代 AOSP `SystemUI` 与原生组件也在持续引入 Kotlin + Jetpack Compose，未来迁入 `aosp-system/` 几乎零重写成本。
 
-### 3.2 四大用户可见模块
-1. **极简 AI 桌面（`launcher-ui/`，`ROLE_HOME`）**
-   - **动态意图卡片流（Now Feed）**：聚合快递取件码、日程倒计时、进行中的 AI 任务进度、常用技能卡片。
-   - **常驻 AI 指令栏**：底部一键语音/文字输入，触发意图路由或 BYOM 对话。
-   - **极速应用抽屉**：上滑/右滑秒搜手机内全部原有老 App，保留传统操作肌肉记忆。
-2. **全局灵动识屏胶囊（`overlay-capsule/`，`ROLE_ASSISTANT` + `NotificationListenerService`）**
-   - 任意绿区/黄区界面从边缘或助理入口呼出，提供“总结当前内容”“提取日程/地址”“存为待办”等场景快捷按钮；遇红区应用自动隐身停用。
+### 3.2 四大用户可见模块（Phase 1 已落地）
+1. **极简 AI 活桌面（`launcher-ui/`，`ROLE_HOME`）**
+   - **通知炼金术 + 晶体结界**：`NotificationAlchemyEngine` 将低优噪音静默折叠为一句摘要，紧急事件（外卖/打车/@我）穿透提醒，红区/OTP 验证码通知严格执行 **零读取零摄入直通（`RED_BYPASS`）**，并自动提取快递取件码置顶。
+   - **阅后即焚晶体微应用（`selenite.microapp.v1`）**：AI 或本地引擎输出声明式 JSON，由 `CrystalMicroAppCard` 使用 Jetpack Compose 原生渲染（支持汇率换算、清单、AA 分账、番茄钟、打卡进度条、预算条、摘要键值与快捷 Intent），用完一键「结晶归档」并支持撤销恢复。
+   - **底部常驻 Selenite 指令栏**：优先匹配红区拦截、黄区人工确认门、微应用造物、官方 Intent 快车道，最后走 BYOM 模型回复。
+   - **极速应用抽屉**：中文 + 拼音首字母秒搜，实时标注红/黄/绿分区与锁定状态。
+2. **光棱剪切池（`overlay-capsule/`，Prism Drop）**
+   - 通过标准 `ACTION_SEND` / `PROCESS_TEXT`（`PrismDropShareActivity`）、剪贴板与可选边缘悬浮光棱（`PrismEdgeOverlayService`）零打字收集跨应用碎片；进入红区应用时自动拒绝采集并记入审计日志。
+   - 一键通过 DeepSeek / OpenAI 兼容接口（或离线本地合成器）折射结晶成原生微应用并钉回活桌面。
 3. **双通道执行引擎（`driver-rootless/`）**
-   - **快车道（默认，零高危权限）**：标准 `Intent`、`DeepLink`、`AppFunctions`、MCP 工具与无头网页检索。
-   - **慢车道（可选、严格白名单）**：仅在用户显式开启且目标位于黄区白名单内时，通过合规辅助接口或 Shizuku 执行低频辅助动作，并在敏感节点暂停交还真人。
-4. **双运行模式**
-   - 完整桌面模式（Full Launcher Mode）与伴侣胶囊模式（Companion Capsule Mode），适配限制第三方桌面手势的国产机型。
+   - **快车道（默认，零高危权限）**：标准 `Intent`、`DeepLink`、`AlarmClock`、`CalendarContract`、网页检索与 `AndroidKeyStore` AES-256-GCM 硬件加密存储。
+   - **慢车道（Phase 2 可选）**：预留 `OsDriver` 能力扩展位，未来按需接入 Shizuku 与黄区透明辅助通道。
+4. **双运行模式与桌面小组件**
+   - **完整桌面模式（推荐一加 / Pixel / AOSP）** 与 **伴侣胶囊模式（推荐小米澎湃 OS）**，伴侣模式搭配 `SeleniteNowWidgetProvider` 原生桌面小组件与侧边光棱胶囊，完整保留原厂全面屏手势。
 
 ### 3.3 权限天花板对照表
 

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">月光水晶</string>
+    <string name="prism_share_label">收入 Selenite 光棱</string>
+    <string name="notif_service_label">SeleniteOS 通知炼金</string>
+    <string name="widget_label">Selenite Now · 炼金卡片</string>
+</resources>
